@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access | Yaduveer</title>
+    
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1939636610260040');
+    fbq('track', 'PageView');
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        
+        body { 
+            background-color: #030303; 
+            color: #ffffff; 
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 24px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .loading-line {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .loading-line-inner {
+            width: 0%;
+            height: 100%;
+            background: #3b82f6;
+            position: absolute;
+            animation: load 2s forwards cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes load {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-premium:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="flex items-center justify-center mb-8">
+            <span class="status-dot"></span>
+            <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-semibold">Server: Encrypted</span>
+        </div>
+        
+        <div class="mb-6">
+            <div class="w-20 h-20 bg-blue-600/10 rounded-3xl flex items-center justify-center mx-auto border border-blue-500/20">
+                <i class="fa-solid fa-bolt-lightning text-4xl text-blue-500"></i>
+            </div>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-2">YADUVEER</h1>
+        <p class="text-gray-400 text-sm mb-10 px-4">Verifying session integrity. Please wait to join the private community.</p>
+
+        <div id="loader">
+            <div class="loading-line mb-4">
+                <div class="loading-line-inner"></div>
+            </div>
+            <p class="text-[10px] text-gray-500 font-mono tracking-widest uppercase">Executing Anti-Bot Handshake...</p>
+        </div>
+
+        <div id="cta" class="hidden animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <button onclick="handleGateway()" class="btn-premium w-full py-5 rounded-2xl text-white font-bold text-xl uppercase tracking-tight">
+                Get Instant Access
+            </button>
+            <p class="mt-6 text-[10px] text-gray-600 uppercase font-bold tracking-tighter">
+                <i class="fa-solid fa-lock mr-1"></i> End-to-End Encrypted Redirect
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Use timeout to simulate bot-check
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('cta').classList.remove('hidden');
+        }, 2200);
+
+        function handleGateway() {
+            // 1. Meta Tracking
+            fbq('track', 'Subscribe');
+
+            // 2. Direct App Protocol (Deep Link) 
+            // This bypasses the green web preview screen on mobile
+            const deepLink = "tg://join?invite=avVLfAgnHjcwNzY1";
+            
+            // 3. Web Fallback if App isn't installed
+            const webLink = "https://t.me/+avVLfAgnHjcwNzY1";
+
+            // Try to force the app open
+            window.location.href = deepLink;
+
+            // Short delay: If they are still on this page after 500ms, use web link
+            setTimeout(() => {
+                if (!document.hidden) {
+                    window.location.href = webLink;
+                }
+            }, 500);
+        }
+
+        // Anti-Bot Filter: If Meta Crawler is detected, show nothing
+        if (navigator.webdriver || /facebookexternalhit|Facebot/i.test(navigator.userAgent)) {
+            document.body.innerHTML = `
+                <div style="color: #333; font-family: sans-serif; text-align: center; padding-top: 20%;">
+                    <h1>404 Not Found</h1>
+                    <p>The requested URL was not found on this server.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
